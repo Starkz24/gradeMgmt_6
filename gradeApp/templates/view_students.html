@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>All Students</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_student' %}">
+    Add student
+</a> |
+
+<a href="{% url 'view_students' %}">
+    All students
+</a> |
+
+<a href="{% url 'update_grade' %}">
+    Update grade
+</a>
+
+<hr>
+
+<h1>All Students</h1>
+
+<table border="1">
+
+    <tr>
+
+        <th>USN</th>
+
+        <th>Name</th>
+
+        <th>Dept</th>
+
+        <th>Grade</th>
+
+    </tr>
+
+    {% for s in students %}
+
+    <tr>
+
+        <td>{{ s.usn }}</td>
+
+        <td>{{ s.name }}</td>
+
+        <td>{{ s.dept }}</td>
+
+        <td>{{ s.grade }}</td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="{% url 'add_student' %}">
+    Add student
+</a>
+
+</body>
+
+</html>

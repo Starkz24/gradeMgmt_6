@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Update Grade</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_student' %}">
+    Add student
+</a> |
+
+<a href="{% url 'view_students' %}">
+    All students
+</a> |
+
+<a href="{% url 'update_grade' %}">
+    Update grade
+</a>
+
+<hr>
+
+<h1>Update Grade</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <p>Enter Name: {{ form.name }}</p>
+
+    <p>New Grade: {{ form.grade }}</p>
+
+    <button type="submit">
+
+        Update
+
+    </button>
+
+</form>
+
+{% if message %}
+
+<h3>{{ message }}</h3>
+
+{% endif %}
+
+</body>
+
+</html>

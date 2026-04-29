@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Add Student</title>
+
+</head>
+
+<body>
+
+<a href="{% url 'add_student' %}">
+    Add student
+</a> |
+
+<a href="{% url 'view_students' %}">
+    All students
+</a> |
+
+<a href="{% url 'update_grade' %}">
+    Update grade
+</a>
+
+<hr>
+
+<h1>Add Student</h1>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <p>USN: {{ form.usn }}</p>
+
+    <p>Name: {{ form.name }}</p>
+
+    <p>Dept: {{ form.dept }}</p>
+
+    <p>Grade: {{ form.grade }}</p>
+
+    <button type="submit">
+
+        Save
+
+    </button>
+
+</form>
+
+<br>
+
+<a href="{% url 'view_students' %}">
+
+    View all students
+
+</a>
+
+</body>
+
+</html>
